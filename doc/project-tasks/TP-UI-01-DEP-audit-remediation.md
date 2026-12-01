@@ -153,3 +153,31 @@ Not done or not claimed: real-PR CI, independent review, commit/merge, browser l
 ### Root qualification / source freeze (2026-12-01)
 
 The Opus implementation writer completed and its process exited successfully before root froze this candidate; no overlapping implementation writer remains. Root executed the complete `bun run test` on the existing owned local Postgres (no migration): exit 0, gate 13, API 30 suites / 60 passed / 1 skipped, Storybook 81, other existing suites passed. The final mail-spec import correction preceded the API phase; the writer also passed the focused suite afterward. Check/build and real allow/deny audit receipts are under `outputs/TP-UI-01-resume-20261201/option-a/` outside Git. Root's independent reviewer is separately responsible for the exact source candidate before merge. No CI, merge, upstream UI refresh, consumer pin or deployment is claimed at source freeze.
+
+
+### Compatible CI runner repair (2026-12-01; before implementation)
+
+PR27 run46656185217 on frozen6488cf7 passed dependency install, test migration, boundaries, graph, conditional audit and Check. It failed only at Playwright Chromium installation: ubuntu-latest resolves Ubuntu26.04 and locked Playwright1.57.0 has no support for ubuntu26.04-x64; Test and Build were skipped. Official Playwright v1.61 release notes introduce Ubuntu26.04 support (https://github.com/microsoft/playwright/releases/tag/v1.61.0); v1.61.1 fixes follow-up regressions and remains within existing ^1.56.1 ranges.
+
+Planned correction is a bounded compatible lock refresh of playwright/playwright-core1.57.0 to1.61.1 only; no new major, manifest range, workflow, audit policy, UI, schema or resource change. This is a test-runner compatibility correction within the existing remediation responsibility, not Option B. Preserve the failing actual CI as RED, then require frozen install, unchanged dependency boundaries/graph/audit behavior, affected Storybook browser suite and required real CI on the corrected source. Full prior local tests remain historical, not a claim that failed CI passed. Root's supplemental CUA local synthetic login/forgot/reset-form observations are outside Git under option-a/browser-smoke/result.json; external OAuth and real mail remain unverified.
+
+
+### Compatible CI runner repair — result (2026-12-01, implementer; not committed)
+
+Actual delta: `bun.lock` 4 lines only — `playwright` and `playwright-core` 1.57.0 → 1.61.1 (integrity `sha512-DWnY5o3Y…` / `sha512-h7Qlt6m4…`). Applied with temporary exact root `overrides` (`playwright`/`playwright-core` `1.61.1`) and `bun install`, then the overrides were removed and `bun install` re-run; the lock kept 1.61.1 and the override block returned to its 6488 content. No lock lines deleted, no whole-graph re-resolve, no manifest/range, workflow, audit gate, source or test change. No new test was added: a test pinning the locked version would only mirror the lock; the real runner/browser run is the behavioral evidence.
+
+RED: actual CI run46656185217 (`Cannot install dependencies for ubuntu26.04-x64 with Playwright 1.57.0!`). Local 1.57.0 `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu26.04-x64 playwright install --dry-run chromium` lists no download URL (ubuntu24.04 does); `install-deps` is a no-op on macOS, so the apt step itself was not reproducible locally. GREEN: same dry-run on 1.61.1 resolves Chrome for Testing 149.0.7827.55 (chromium v1228) linux64 URLs.
+
+| Gate | Result |
+| --- | --- |
+| `bun install --frozen-lockfile` (after override removal) | exit 0, no changes, no lock drift |
+| `deps:check`, `deps:graph:check` | exit 0 (22 workspaces) |
+| `deps:audit:test` | 13 pass |
+| Raw `bun audit --json` | 46 entries (12 low, 33 moderate, 1 high `GHSA-3r8g-jcqq-3p5j`); identical ID set to the 6488 receipt; no playwright entry |
+| `TP_WORK_ITEM=TP-UI-01-DEP bun run deps:audit` / default local | exit 0 / exit 1 (unchanged behavior) |
+| `bunx playwright install chromium` (local, chromium-1228) | exit 0 |
+| Storybook browser suite | 10 files / 81 pass |
+| Web Chromium regression (`@platform/web test`) | pass |
+| Root `check` | exit 0 (web 0 errors, 15 existing warnings) |
+
+Not rerun: root `build` and API/full `test` (only the test-runner lock changed; required CI runs the full suite). Receipts: `outputs/TP-UI-01-resume-20261201/option-a/runner-fix/` outside Git; root's supplemental browser observations remain at `option-a/browser-smoke/result.json`. Not claimed: CI on the corrected source, Ubuntu 26.04 `--with-deps` success, review, commit, merge or deployment.
