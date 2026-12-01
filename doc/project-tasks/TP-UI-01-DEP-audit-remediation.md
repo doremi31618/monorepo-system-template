@@ -6,9 +6,9 @@ Actor (current): Claude Code CLI Opus implements and tests in this isolated work
 Historical status/actor at proposal time: Review / planning-only — user approval PENDING; Claude Code CLI Sonnet (docs writer only); a read-only Opus investigator wrote the feasibility report.
 Branch: `feat/TP-UI-01-DEP-audit-remediation` (isolated worktree)
 Base: `origin/dev` `c7783e0c3ee2912eab61acea76dc7bca3811a26a`
-Related PR: https://github.com/doremi31618/monorepo-system-template/pull/26 (TP-UI-01, `codex/TP-UI-01-mobile-collections`, head `3d0d110`, base `dev`, OPEN). No new PR for this item yet.
+Current dependency PR: https://github.com/doremi31618/monorepo-system-template/pull/27 (merged dev `a090713`, CI 46657766317 SUCCESS). Related UI PR26 is merged dev `b3a8682`; the original proposal below predates both integrations.
 Candidate files (first commit): this Task and the [Spec](../system-spec/TP-UI-01-DEP-audit-remediation.md) only.
-UI Module Catalog: reviewed — no change, because this is planning only and no code or UI exists. Review it again after the dependency implementation if any public contract is affected.
+Historical UI Module Catalog check at proposal time: no change, because this was planning only. The implementation check immediately below supersedes that stage.
 UI Module Catalog (Option A implementation, 2026-12-01): re-reviewed [ui-module-catalog.md](../system-spec/architecture/ui-module-catalog.md) — no change, because Option A changes no UI component, story or public UI contract.
 Technical Design Review: Spec [§3](../system-spec/TP-UI-01-DEP-audit-remediation.md#3-seven-part-technical-design-original-plan-actual-result-in-13) (plan) and [§13.2](../system-spec/TP-UI-01-DEP-audit-remediation.md#132-seven-part-design-actual) (actual). Approval: Option A, 2026-12-01, recorded below. 實作對照: matches the approved design; the new mechanism is the §5.1 gate only.
 
