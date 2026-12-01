@@ -46,3 +46,5 @@ stays visible on phones; filter/sort/search triggers and the controls row are at
 `min-w` not fixed width, so labelled buttons at 640-767px do not clip). Query/operator semantics,
 labels and `toggle` defaults are unchanged. This changes `persistent` on phones (previously a toggle); the
 story that asserted the old collapse was replaced. See the Task for TDD limits and test evidence.
+
+TP-UI-01 R7 requalification (2026-12-01): catalog re-reviewed on the dev-integrated dependency base; the R7 contracts above are unchanged and no new UI pattern is introduced (Storybook 87/87, package 33/33).

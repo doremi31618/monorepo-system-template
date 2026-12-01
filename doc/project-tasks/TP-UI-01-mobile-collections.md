@@ -1,7 +1,7 @@
 # TP-UI-01 R6/R7 generic mobile collections promotion
 
 Work Item ID: TP-UI-01
-Status (2026-12-01): Review — R7 source remains reviewed; TP-UI-01-DEP PR27 must pass review/CI and merge before this PR26 refresh. Option A explicitly approved; consumer Dev UAT remains pending.
+Status (2026-12-01): Review — R7 requalified locally on the dev-integrated dependency base (HEAD `7653628`); remaining: root manual CUA on the running Storybook, independent review, PR26 CI, merge to dev, exact pin and consumer Dev UAT (all pending). R7 source bytes are preserved; Option A dependency PR27 is merged to dev.
 Branch: codex/TP-UI-01-mobile-collections
 Base: origin/dev c7783e0c3ee2912eab61acea76dc7bca3811a26a
 Spec: ../system-spec/TP-UI-01-mobile-collections.md
@@ -99,3 +99,37 @@ Fresh audit on unchanged baseline found36 active blocking package/advisory entri
 Separate dependency repair [PR27](https://github.com/doremi31618/monorepo-system-template/pull/27), candidate6488cf7, passed local full regression and independent review. Raw audit has1high0critical; real allowed/denied contexts behaved as specified. Real CI46656185217 passed audit/Check but failed Playwright1.57 installation on Ubuntu26.04 before Test/Build. A bounded compatible Playwright/core1.61.1 lock repair is under verification, with no workflow change. **PR27 is not merged and CI is not green yet.**
 
 After PR27 review/CI/dev integration, merge that authoritative dev into this preserved branch (never unrelated local main), rerun package/Storybook/root qualification plus actual R7 parity, then require independent review and PR26 CI before dev merge. Only its exact merged src/tests/dist package may be imported into the Databricks consumer; no new pin or deploy is claimed. User's all-features-before-Talent-Pool-Production condition and each consumer's separate Dev UAT remain intact.
+
+
+## R7 upstream requalification on the dev-integrated base (2026-12-01, Sonnet verification; docs only, uncommitted)
+
+Base: HEAD `7653628fb83d2188d20f2ed86d6edd5fff0220b9` = preserved R7 branch + root metadata `eeb9ae0` + conflict-free merge of reviewed dependency dev `a090713a147ebd6557635c1baeb4e957af52082b`. No unrelated local main imported.
+
+Dependency PR27 (TP-UI-01-DEP, Option A, user 「好，a」): source `5a72000` (GO review of `6488cf7` + runner repair), merged to dev as `a090713` (2026-12-01T13:40Z), real CI 46657766317 SUCCESS on source `5a72000` (complete browser install, Test, Build). `git rev-parse 5a72000^{tree}` equals `a090713^{tree}` (`eef115a1…`), so dev is tree-identical to the reviewed source. Nodemailer 10.6.2, Playwright/core 1.61.1 (bounded lock refresh); raw audit 1 high / 0 critical (`GHSA-3r8g-jcqq-3p5j` only), conditional exception expires 2026-12-08T00:00 Taipei; no new waiver, no main/Production grant.
+
+Preserved R7 source proof: `git diff 3d0d110 HEAD` touches no file under `packages/svelte/ui` and no story; the only app-level change is `apps/storybook/package.json` (dependency versions from PR27). Original reviewed R7 source `3d0d110` is byte-preserved.
+
+Actual results (private logs with commands and exit codes in `talent-pool/outputs/TP-UI-01-resume-20261201/r7-upstream/`, outside Git; DB was the existing owned local PG16, synthetic `test` credentials, 18 migrations already applied, no migration run, no Docker):
+
+| Check | Result |
+| --- | --- |
+| `bun install --frozen-lockfile` | exit 0, no lock drift |
+| `deps:check` / `deps:graph:check` | exit 0 / exit 0 |
+| `deps:audit:test` | 13 pass |
+| `TP_WORK_ITEM=TP-UI-01 bun run deps:audit` | exit 0 (exception applied: Kit 2.70.x in apps/storybook and apps/web, no remote functions) |
+| default `bun run deps:audit` | exit 1 (the known single high; fails closed outside the approved context) |
+| `@platform/svelte-ui` `bun test` / `check` / `build` | 33 pass / 0 errors 0 warnings / OK |
+| Storybook browser suite | 11 files / 87 pass |
+| Root `check` / `build` | exit 0 / exit 0 (web 0 errors, 15 existing warnings) |
+| Root `test` | exit 0: gate 13, runtime-task 4, service-ui 2, API 30 suites / 60 pass / 1 skipped, browser-sdk 1, Web regression passed, Storybook 87 |
+
+Counts vs history: package 33 and Storybook 87 equal the reviewed R7; root Storybook went 81 (DEP base) → 87 with R7 stories. No tests were added, skipped or weakened.
+
+Storybook for root's manual CUA at 320/390/430/1280/1440: http://localhost:6006/ (strict port, PID in `r7-upstream/storybook.pid`, log `r7-upstream/storybook-server.log`), started from the compiled R7 library. Not claimed: any manual/CUA pass (root owns it), independent review, PR26 CI, merge, exact pin, consumer Dev UAT, real-device check. Production and cleanup remain gated.
+
+
+### Root CUA requalification (2026-12-01)
+
+Actual compiled Storybook was checked through CUA at320/390/430/1280/1440 against the approved R7 controls/card rules. All widths have no horizontal page overflow; the toolbar controls share a vertical center, phone targets are44px high, PC search is300px and the whole group ends16px from the viewport edge. Phone cards retain16px padding,17px titles and a44×44 selection label before title text without overlap. Click selects and keyboard Space clears without invoking the row action; desktop remains a table. Ten JPEG screenshots, DOM measurements and executable qualification assertions are retained privately at `outputs/TP-UI-01-resume-20261201/r7-upstream/cua/`. Viewport override was reset.
+
+The controlled Storybook demo deliberately exposes selection continuously; **this does not claim consumer More→batch mode, any real-device test or Pipeline Dev UAT**. Those caller-owned behaviors and actual business pages are qualified after exact merged-pin import. Source/story bytes remain unchanged from3d0d110; no new UX/API/resource mechanism was introduced. Independent final source review and required PR26 CI are pending.

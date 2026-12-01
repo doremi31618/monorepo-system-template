@@ -29,3 +29,13 @@ R7 toolbar layout (right-aligned single-row control group, 300px bounded desktop
 
 ## R7 review fix (2026-11-27)
 Supersedes "NotionTable stays at the R6 card layout" above. On phones, exactly one leading utility plus a `mobile: 'title'` column places the utility beside the card title (logical start, 44px target inside the card); otherwise the R6 stacked top row remains. The toolbar's shared layout applies to every search mode (toggle open/close behavior and defaults unchanged). Caller `actions` provide their own 44×44 phone targets; one More trigger on phones is recommended, with batch entry inside More. Root CUA after this fix, independent review, PR/CI, merge and the downstream pin are pending.
+
+## Current dependency qualification (2026-12-01)
+Actual: dependency PR27 (Option A) is merged to dev `a090713` (tree-identical to reviewed `5a72000`, CI 46657766317 SUCCESS) and merged conflict-free into this branch (`7653628`). R7 source and stories are byte-preserved from `3d0d110`. On this base: frozen install, deps check/graph, guarded audit (exit 0; default exit 1 on the single known high), package `bun test` 33 / `check` 0-0 / `build`, Storybook 11 files / 87 tests, and root check/build/test (API 30 suites / 60 passed / 1 skipped) all pass. R7 contracts and public API are unchanged. Remaining: root manual CUA at 320/390/430/1280/1440, independent review, PR26 CI, merge, exact pin and each consumer's Dev UAT.
+
+
+### Root CUA requalification (2026-12-01)
+
+Actual compiled Storybook was checked through CUA at320/390/430/1280/1440 against the approved R7 controls/card rules. All widths have no horizontal page overflow; the toolbar controls share a vertical center, phone targets are44px high, PC search is300px and the whole group ends16px from the viewport edge. Phone cards retain16px padding,17px titles and a44×44 selection label before title text without overlap. Click selects and keyboard Space clears without invoking the row action; desktop remains a table. Ten JPEG screenshots, DOM measurements and executable qualification assertions are retained privately at `outputs/TP-UI-01-resume-20261201/r7-upstream/cua/`. Viewport override was reset.
+
+The controlled Storybook demo deliberately exposes selection continuously; **this does not claim consumer More→batch mode, any real-device test or Pipeline Dev UAT**. Those caller-owned behaviors and actual business pages are qualified after exact merged-pin import. Source/story bytes remain unchanged from3d0d110; no new UX/API/resource mechanism was introduced. Independent final source review and required PR26 CI are pending.

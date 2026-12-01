@@ -1,7 +1,7 @@
 # TP-UI-01-DEP dependency audit remediation proposal
 
 Work Item ID: TP-UI-01-DEP (related existing item: TP-UI-01 R6/R7 generic mobile collections promotion)
-Status (current, 2026-12-01): **Review — Option A source candidate; independent review and required CI pending.** User approved Option A (「好，a」, recorded at the end). Implementation results are summarized at the end and detailed in [Spec §13](../system-spec/TP-UI-01-DEP-audit-remediation.md#13-option-a-implementation-result-2026-12-01). Independent review, commit, PR, required CI, merge to `dev` and consumer Dev UAT are pending; no CI/Dev pass is claimed.
+Status (current, 2026-12-01): **Dev-integrated dependency prerequisite — PR27 merged to dev `a090713`; real CI 46657766317 SUCCESS.** Option A (「好，a」) is implemented in dev. This is a dependency/CI-only integration; no runtime Dev App or consumer Dev UAT is claimed. Historical status lines and sections below are retained.
 Actor (current): Claude Code CLI Opus implements and tests in this isolated worktree; root owns Git, PR, Lark, ops and user confirmation.
 Historical status/actor at proposal time: Review / planning-only — user approval PENDING; Claude Code CLI Sonnet (docs writer only); a read-only Opus investigator wrote the feasibility report.
 Branch: `feat/TP-UI-01-DEP-audit-remediation` (isolated worktree)
@@ -181,3 +181,9 @@ RED: actual CI run46656185217 (`Cannot install dependencies for ubuntu26.04-x64 
 | Root `check` | exit 0 (web 0 errors, 15 existing warnings) |
 
 Not rerun: root `build` and API/full `test` (only the test-runner lock changed; required CI runs the full suite). Receipts: `outputs/TP-UI-01-resume-20261201/option-a/runner-fix/` outside Git; root's supplemental browser observations remain at `option-a/browser-smoke/result.json`. Not claimed: CI on the corrected source, Ubuntu 26.04 `--with-deps` success, review, commit, merge or deployment.
+
+
+
+### Dev integration result (2026-12-01; verification record, docs only)
+
+PR27 head `5a72000` (candidate `6488cf7` + bounded Playwright/core 1.61.1 lock refresh) passed independent review (GO for `6488cf7` and `5a72000`) and real CI 46657766317 SUCCESS on `5a72000` (complete browser install, Test, Build); it replaced the red run 46656185217. It merged to dev as `a090713a147ebd6557635c1baeb4e957af52082b` (2026-12-01T13:40Z). `git rev-parse 5a72000^{tree}` and `a090713^{tree}` are both `eef115a174506af22bdea45840c0512bc8d4b97f`: dev is tree-identical to the reviewed source. Dev was then merged without conflict into the TP-UI-01 branch (HEAD `7653628`), where gates were re-run: frozen install 0; deps check/graph 0; audit gate tests 13 pass; guarded `TP_WORK_ITEM=TP-UI-01` audit exit 0 and default audit exit 1 (single `GHSA-3r8g-jcqq-3p5j`); Storybook 87; root check/build/test 0 (API 30 suites / 60 pass / 1 skipped). The exception still expires 2026-12-08T00:00 Taipei; no new waiver or main/Production grant. Not claimed: runtime Dev App, consumer Dev UAT, library standalone Dev resource (none exists), or Production.
