@@ -258,3 +258,7 @@ RED: actual CI run46656185217 (`Cannot install dependencies for ubuntu26.04-x64 
 | Root `check` | exit 0 (web 0 errors, 15 existing warnings) |
 
 Not rerun: root `build` and API/full `test` (only the test-runner lock changed; required CI runs the full suite). Receipts: `outputs/TP-UI-01-resume-20261201/option-a/runner-fix/` outside Git; root's supplemental browser observations remain at `option-a/browser-smoke/result.json`. Not claimed: CI on the corrected source, Ubuntu 26.04 `--with-deps` success, review, commit, merge or deployment.
+
+
+### 13.6 Dev integration (2026-12-01)
+PR27 merged to dev `a090713` after review and real CI 46657766317 SUCCESS on `5a72000`; the two trees are identical (`eef115a1…`). Merged into the TP-UI-01 branch without conflict and re-verified there (frozen install, deps check/graph, 13 gate tests, guarded audit 0 / default 1, Storybook 87, root check/build/test 0). Dependency prerequisite only; no runtime Dev App or consumer UAT is claimed.
