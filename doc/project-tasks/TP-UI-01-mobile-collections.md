@@ -1,7 +1,7 @@
 # TP-UI-01 R6/R7 generic mobile collections promotion
 
 Work Item ID: TP-UI-01
-Status (2026-12-01): Review — R7 requalified locally on the dev-integrated dependency base (HEAD `7653628`); remaining: root manual CUA on the running Storybook, independent review, PR26 CI, merge to dev, exact pin and consumer Dev UAT (all pending). R7 source bytes are preserved; Option A dependency PR27 is merged to dev.
+Status (2026-12-01): Review — R7 requalified on the dev-integrated dependency base: runtime/source tree `7653628` (root full tests pass) and root CUA at 320/390/430/1280/1440 pass on the compiled Storybook; this qualification was first committed in docs commit `f4a8608`. Pending: final independent re-review, PR26 CI, merge to dev, exact consumer pin, actual consumer parity and consumer Dev deploy/user UAT. R7 source bytes are preserved; Option A dependency PR27 is merged to dev.
 Branch: codex/TP-UI-01-mobile-collections
 Base: origin/dev c7783e0c3ee2912eab61acea76dc7bca3811a26a
 Spec: ../system-spec/TP-UI-01-mobile-collections.md
@@ -101,9 +101,9 @@ Separate dependency repair [PR27](https://github.com/doremi31618/monorepo-system
 After PR27 review/CI/dev integration, merge that authoritative dev into this preserved branch (never unrelated local main), rerun package/Storybook/root qualification plus actual R7 parity, then require independent review and PR26 CI before dev merge. Only its exact merged src/tests/dist package may be imported into the Databricks consumer; no new pin or deploy is claimed. User's all-features-before-Talent-Pool-Production condition and each consumer's separate Dev UAT remain intact.
 
 
-## R7 upstream requalification on the dev-integrated base (2026-12-01, Sonnet verification; docs only, uncommitted)
+## R7 upstream requalification on the dev-integrated base (2026-12-01, Sonnet verification; docs only)
 
-Base: HEAD `7653628fb83d2188d20f2ed86d6edd5fff0220b9` = preserved R7 branch + root metadata `eeb9ae0` + conflict-free merge of reviewed dependency dev `a090713a147ebd6557635c1baeb4e957af52082b`. No unrelated local main imported.
+Runtime/source base: `7653628fb83d2188d20f2ed86d6edd5fff0220b9` = preserved R7 branch + root metadata `eeb9ae0` + conflict-free merge of reviewed dependency dev `a090713a147ebd6557635c1baeb4e957af52082b`. No unrelated local main imported.
 
 Dependency PR27 (TP-UI-01-DEP, Option A, user 「好，a」): source `5a72000` (GO review of `6488cf7` + runner repair), merged to dev as `a090713` (2026-12-01T13:40Z), real CI 46657766317 SUCCESS on source `5a72000` (complete browser install, Test, Build). `git rev-parse 5a72000^{tree}` equals `a090713^{tree}` (`eef115a1…`), so dev is tree-identical to the reviewed source. Nodemailer 10.6.2, Playwright/core 1.61.1 (bounded lock refresh); raw audit 1 high / 0 critical (`GHSA-3r8g-jcqq-3p5j` only), conditional exception expires 2026-12-08T00:00 Taipei; no new waiver, no main/Production grant.
 
@@ -125,7 +125,7 @@ Actual results (private logs with commands and exit codes in `talent-pool/output
 
 Counts vs history: package 33 and Storybook 87 equal the reviewed R7; root Storybook went 81 (DEP base) → 87 with R7 stories. No tests were added, skipped or weakened.
 
-Storybook for root's manual CUA at 320/390/430/1280/1440: http://localhost:6006/ (strict port, PID in `r7-upstream/storybook.pid`, log `r7-upstream/storybook-server.log`), started from the compiled R7 library. Not claimed: any manual/CUA pass (root owns it), independent review, PR26 CI, merge, exact pin, consumer Dev UAT, real-device check. Production and cleanup remain gated.
+Storybook for root's manual CUA at 320/390/430/1280/1440: http://localhost:6006/ (strict port, PID in `r7-upstream/storybook.pid`, log `r7-upstream/storybook-server.log`), started from the compiled R7 library. Not claimed in this verification: any manual/CUA pass (root owns it; see the root CUA requalification below), independent review, PR26 CI, merge, exact pin, consumer Dev UAT, real-device check. Production and cleanup remain gated.
 
 
 ### Root CUA requalification (2026-12-01)
