@@ -59,3 +59,62 @@ Diff touches only the two docs; relative links resolve; no sensitive detail (cre
 ## Not claimed
 
 User approval, code, audit/CI/Dev success, major-upgrade compatibility, production exploitability, or any release deadline. Rollback is Git-only (see Spec), not a database rollback. Root performs independent review of these docs.
+
+## Implementation results — safe prework only (appended 2026-12-01; proposal scope above is unchanged)
+
+Actor: Claude Code CLI Opus (dependency bugfix implementer). User decision on A/B is still **PENDING**; nothing here approves Nodemailer 10, Kit 3 or any new exception. Not committed by the implementer; root owns review, commit and PR. No CI, merge or Dev result is claimed.
+
+Changed files: root `package.json`, `packages/nest/infra/mcp-server/package.json`, `apps/storybook/package.json`, `bun.lock`. No app, package, UI, Storybook story, workflow, threshold, schema or migration change. `@types/nodemailer` kept.
+
+| Class | Package | Before → after | Mechanism |
+| --- | --- | --- | --- |
+| B | brace-expansion / fast-uri / handlebars / js-yaml / multer | 1.1.18→1.1.22 / 3.1.5→3.1.9 / 4.7.9→4.7.10 / 4.3.1→4.3.2 / 2.2.0→2.5.0 | existing root override values |
+| C | body-parser (3 copies) | 1.20.4, 1.20.6 ×2 → single 1.20.9 | new root override |
+| D | @modelcontextprotocol/server / node (core follows) | 2.0.0→2.3.1 / 2.0.0→2.1.1 | exact pins, same per-request factory |
+| A | storybook family (5 direct + internal) | 10.5.10 → 10.6.2 | manifest floors `^10.6.2`, locked 10.6.2 |
+| A | vite / zod / devalue / cross-spawn / proxy-addr / source-map-js | 7.3.6→7.3.8 / 4.5.4→4.6.7 / 5.9.2→5.9.4 / 7.0.6→7.1.2 / 2.0.7→2.0.8 / 1.2.1→1.2.2 | lock record refresh only, no manifest change |
+| A | prosemirror-view nested ×4 | 1.41.6 → deduped onto existing 1.42.3 | lock record refresh; no permanent override needed |
+| lodash | all 6 copies | 4.17.21 ×5 + 4.18.1 → single 4.18.1 | new root override (minor), covers exact `@nestjs/swagger` and `~` api-extractor pins |
+
+Lock method: in Bun 1.3.14, deleting any single `bun.lock` record re-resolves the whole graph (about 700 record changes, including majors and prosemirror-view 1.44.0). That attempt was rejected and discarded. Instead, Class A records were refreshed by Bun itself through temporary exact overrides, which were then removed; Bun kept the in-range versions. The final lock differs from base in 50 records with no major version change, and `bun install --lockfile-only` is idempotent on it.
+
+**Stopped piece — nodemailer `GHSA-2x7j-588g-ccc2`:** 9.1.0/9.1.1 fix it (`<9.1.0`) but fall into the high `GHSA-prgh-xp8r-p3m5` (`>=9.1.0 <=10.0.4`, first fix 10.0.5, published 2026-09-30), which the feasibility report did not list. Every 9.x has one of the two highs, so no compatible fix exists. The record stays at the base 9.0.6, not waived. Both are cleared only by the pending major (N1 `^10.1.4` covers 2x7j, prgh and v53p).
+
+Audit (`bun audit` JSON parsed by advisory URL):
+
+| | Base (c7783e0) | After prework |
+| --- | --- | --- |
+| Raw high/critical entries | 37 (6 critical, 31 high) | 3 (3 high) |
+| All severities | 113 | 60 (45 moderate, 12 low) |
+| Remaining high IDs | — | `GHSA-3r8g-jcqq-3p5j` (kit), `GHSA-v53p-9fqp-m79j` (nodemailer), `GHSA-2x7j-588g-ccc2` (nodemailer) |
+| Private scoped assert (outside 3r8g/v53p) | FAIL, 35 entries | **FAIL, 1 entry** (2x7j) |
+| `bun run deps:audit` | exit 1 | exit 1 (3 high) |
+
+34 of the 35 entries outside the two pending IDs are removed, and nothing new was introduced. The full repository audit is RED until the user decides; no `--ignore` was added for any ID.
+
+Existing lodash exception `GHSA-r5fr-rjxr-66jc`: **resolved** in this branch. A fresh audit has no lodash entry, and the old `--ignore` was removed from `deps:audit`. `security-audit-exceptions.md` is not edited here; root updates it after review.
+
+Validation (commands and exit codes in root private logs):
+
+| Gate | Result |
+| --- | --- |
+| `bun install --frozen-lockfile` | exit 0; lock unchanged |
+| `deps:check`, `deps:graph:check` | exit 0 (22 workspaces) |
+| UI package `bun test` / `check` / `build` | 23 pass / 0 errors 0 warnings / ok (base count; R7 tests not on this base) |
+| MCP `test:unit` | 1 suite, 2 pass |
+| Focused mail + auth Jest (mocks only, no SMTP) | 7 suites pass, 1 skipped; 12 pass, 1 skipped |
+| Root `check` | exit 0 (web svelte-check 0 errors, 15 warnings; svelte/svelte-check unchanged) |
+| Root `build` | exit 0 (chunk-size warnings only) |
+| Root `test` on owned local PG16 (18/18 existing migrations already applied; none run) | exit 0: runtime-task 4, service-ui 2, API 29 suites / 56 pass / 1 skipped, browser-sdk 1, web regression pass, Storybook 10 files / 81 pass |
+| Storybook static build | exit 0 (chunk-size warning only) |
+
+Not done or not claimed: green full audit, CI, merge, Dev; MCP HTTP smoke and SSR browser/login flows beyond the existing automated suites; global TDD. Open: user A/B decision (3r8g; nodemailer major now covers 2x7j and v53p), and root review and commit.
+
+
+### Root observation / pending decision (2026-12-01)
+
+Compatible prework is a partial candidate, not a completed release. The actual safe result is 33 active baseline findings removed plus legacy lodash fixed; full audit still fails on 3 highs, zero critical. Nodemailer 9.1.1 was rejected because its new high advisory needs 10.0.5 or later; the existing A/B Nodemailer `^10.1.4` proposal already covers it. Spec §12 is the corrective observation; the original proposal commit remains available. No user answer or new exception has been inferred.
+
+The root full-test log covers the actual Streamable HTTP integration cases named in `apps/api/src/mcp/mcp-composition.service.spec.ts`; this clarifies the implementer report's separate “MCP HTTP smoke not done” limitation. It does not claim hosted Dev or native MCP acceptance.
+
+Lark UI milestone/backlog were updated and read back: `In Progress` / `開發中`, with Talent Pool Dev acceptance retained and upstream repair/sync explicitly unfinished. Source proposal `cbc15c1` is linked, original deliveries/dependencies/dates retained; private receipt `outputs/TP-UI-01-resume-20261201/tracking/success.json`. A/B approval question remains pending.

@@ -27,7 +27,7 @@ Exposure, from the feasibility report only: the SvelteKit advisory affects the e
 | Excluded by the existing global ignore (not the PR25 waiver) | 1 entry, lodash `GHSA-r5fr-rjxr-66jc` |
 | All severities in the raw JSON | 113 = 6 critical, 31 high, 58 moderate, 18 low |
 
-Source: root fresh audit JSON (outside Git), parsed by advisory URL. The earlier 35 / 32 differs by one new critical, cross-spawn `GHSA-ghv9-86vm-4v8m` (published 2026-12-01; the locked 7.0.6 is unchanged). A newer count is accepted only if the difference is explained. Class totals: A 15 / 13 IDs, B 14 / 14, C 1 / 1, D 4 / 3, E 2 / 2 (sum 36 / 33).
+Source: root fresh audit JSON (outside Git), parsed by advisory URL. The earlier 35 / 32 differs by one new critical, cross-spawn `GHSA-ghv9-86vm-4v8m` (published 2026-12-01; the locked 7.0.6 is unchanged). A newer count is accepted only if the difference is explained. 調查時的分類預估（歷史）：A 15 / 13 IDs, B 14 / 14, C 1 / 1, D 4 / 3, E 2 / 2 (sum 36 / 33)。實測後 Nodemailer 9.1.1 被棄用，修補候選尚餘 3 項，見 §12。
 
 ## 3. Seven-part technical design (status: planned)
 
@@ -59,7 +59,7 @@ Classes: **A** lock refresh only (existing range allows the fix); **B** raise an
 | `proxy-addr` 2.0.7 → 2.0.8 | A | jqcg (critical) 2.0.8 | |
 | `source-map-js` 1.2.1 → 1.3.0 under `^1.2.1` | A | 68fv 1.2.2 | |
 | `prosemirror-view` nested 1.41.6 → dedupe onto hoisted 1.42.3 | A | c8x8 1.42.3 | must not reach ≥1.42.9: needs prosemirror-model ^1.25.12, root pins 1.25.11 |
-| `nodemailer` 9.0.6 → 9.1.1 | A | 2x7j 9.1.0 | last 9.x |
+| `nodemailer` 9.0.6 → 9.1.1（已棄用此候選，保留 9.0.6 待 N1） | 原估 A，實測改列 E | 2x7j 9.1.0 | 9.1.1 會引入 prgh（修正需 ≥10.0.5）；見 §12 |
 | `brace-expansion` override 1.1.18 → 1.1.22 | B | 6j4f 1.1.19; qhr7 1.1.20 | maintenance-v1 line |
 | `fast-uri` override 3.1.5 → 3.1.9 | B | 5jgf, f65p, fph4, jqff 3.1.6; qw65 3.1.7 | |
 | `handlebars` override 4.7.9 → 4.7.10 | B | p8wg, 8r5x (critical) 4.7.10 | test-only consumer (ts-jest) |
@@ -140,3 +140,16 @@ Each gate uses actual commands and counts recorded at run time.
 **This plan (docs only):** diff limited to the two docs; relative links resolve; no sensitive detail; no product test or registry probe run; counts in §2 match the audit JSON.
 
 **Future implementation (not done, not claimed):** all gates in §8 pass for the chosen option with recorded commands and counts; audit exit 0 without any exception beyond the user-approved one; lodash ignore removed or kept with reason; UI Module Catalog reviewed if public contracts are affected; independent review GO; user approval of A or B recorded by root. App/package versions are recorded only after an actual build.
+
+
+## 12. Compatible-prework observation (2026-12-01, no A/B approval inferred)
+
+This addendum corrects a feasibility estimate. The A/B decision scope and the proposed Nodemailer `^10.1.4` target are unchanged. The original user-review proposal is retained at commit `cbc15c14da26125ed25147a1c7a6728124673865`; the independent design review approved presenting options, not their implementation.
+
+- Actual compatible candidate removes **33 of 36 active baseline findings**, plus fixes the separately ignored lodash issue. Fresh full audit is still **FAIL: 3 high, 0 critical** (`GHSA-2x7j-588g-ccc2`, `GHSA-v53p-9fqp-m79j`, `GHSA-3r8g-jcqq-3p5j`). No new high/critical remains in the candidate.
+- The attempted Nodemailer 9.1.1 resolves `2x7j` but introduces [GHSA-prgh-xp8r-p3m5](https://github.com/advisories/GHSA-prgh-xp8r-p3m5), affected `>=9.1.0 <=10.0.4`, patched in 10.0.5. That candidate was rejected and 9.0.6 restored. Both proposed options already include Nodemailer `^10.1.4`, which also covers this finding. There is no additional major upgrade or exception request.
+- The private scoped assertion did **not** reach GREEN: one finding (`2x7j`) remains outside its original pending-pair expectation. It is evidence of the changed estimate, not a CI pass or an ignore rule. No audit threshold or new allowlist was added.
+- All lodash copies resolve to 4.18.1 and no lodash advisory appears in the fresh audit; the legacy ignore flag was removed. The existing exception document records the resolution while preserving its history.
+- Frozen install, dependency boundaries/graph, UI package 23 tests and check/build, MCP package 2 tests, focused mail/auth 12 passed / 1 skipped, root check/build/test and Storybook static build passed locally. The root suite includes real Streamable HTTP initialize, tool list/call, authorization-denial, invalid-params and redaction tests in `apps/api/src/mcp/mcp-composition.service.spec.ts`; it is not a Dev/native-client qualification. Web reports 15 existing warnings, 0 errors. Full CI, independent implementation review, merge, pin import and deployment remain unclaimed here.
+
+Private receipts: `outputs/TP-UI-01-resume-20261201/safe-implementation/` (raw before/after audit, rejected lock and package candidate, per-command results). No schema, cloud, main, Production or real SMTP action occurred.
