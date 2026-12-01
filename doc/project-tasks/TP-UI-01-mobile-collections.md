@@ -1,7 +1,7 @@
 # TP-UI-01 R6/R7 generic mobile collections promotion
 
 Work Item ID: TP-UI-01
-Status: Review — R7 generic source, CUA and independent closure GO; upstream PR/CI pending; audit decision not granted
+Status (2026-12-01): Review — R7 source remains reviewed; TP-UI-01-DEP PR27 must pass review/CI and merge before this PR26 refresh. Option A explicitly approved; consumer Dev UAT remains pending.
 Branch: codex/TP-UI-01-mobile-collections
 Base: origin/dev c7783e0c3ee2912eab61acea76dc7bca3811a26a
 Spec: ../system-spec/TP-UI-01-mobile-collections.md
@@ -82,3 +82,20 @@ Actual Storybook built from the fixed library was checked at320/390/430/1280/144
 The demo supplies selection all the time; real consumers control More→batch mode and capabilities. Story root16px plus module tbody16px gives cardx32 here; the consuming App must avoid nested cards/extra padding and qualify its own page against R7 before deployment. No consumer-App/physical-device/DevUAT/audit waiver claim. Production and cleanup remain gated. Independent closure and concrete upstreamPR/CI are next; audit35(5critical/30high) remains visible.
 
 2026-11-27 independent Opus closure (session73d7df35) GO for full source/storyscope after R1/R2 fixes; all runtime/story hashes match frozen fix (only root CUA task note added). Package33, fullStorybook87, rootcheck/build/test passed; source and contract tests frozen. Audit35(5critical30high), same33advisoryIDs and unchanged resolved graph; Svelte peer metadata^5.20 only. Opening concrete upstreamPR/CI next, no priorPR25 exception reuse. Latest user asked to continue next TalentPool milestone (Headcount); this is authorization to progress that work, not an audit exception or explicit newDevUAT confirmation. Preserve allbranches/worktrees and no main/Production.
+
+## PR26 CI checkpoint — pending decision (2026-11-27)
+
+PR https://github.com/doremi31618/monorepo-system-template/pull/26 head3d0d110eac235f8f4993b41bcb39aa1b0fd5ebb6. CI45987695821 failed only High/critical vulnerability audit (35 package-level findings:5critical30high); install/migration/deps/graph passed and later check/test/build skipped. Non-audit commands independently passed locally as above. New audit exception question is pending; no merge/pin/import. User asked to continue Headcount next, so its design/wireframe preparation proceeds separately; this is not an exception approval.
+
+Count clarification: earlier33 GHSA identifiers included the CLI --ignore GHSA-r5fr-rjxr-66jc argument. Parsing actual advisory URLs gives32 distinct advisories /35 package-level findings, identical in baseline, candidate and CI. No new finding or dependency version was introduced. Updated comparison evidence in root TalentPool outputs/TP-UI-01-R7-review/monorepo/audit-comparison.json; PR body corrected. The35 severity totals and pending decision are unchanged. Root-owned Storybook server and PG16 stopped after verification, container retained restartable; no other service touched.
+
+
+## Current resumption and dependency gate (2026-12-01)
+
+User has explicitly accepted Talent Pool Dev (latest accepted runtime c7d954a;「Dev 驗收通過」). This does not accept the Pipeline consumer. Existing R7 source/story scope and previously captured five-width CUA evidence are preserved. The pre-existing six-line PR26 checkpoint note above was saved before this continuation and is retained verbatim.
+
+Fresh audit on unchanged baseline found36 active blocking package/advisory entries (6critical30high), plus the separately ignored lodash finding. Compatible checkpoint a8ad9da fixed33 active findings and lodash, leaving3high. The user then explicitly selected **Option A** (「好，a」) on2026-12-01: Nodemailer ^10.1.4 and one conditional GHSA-3r8g-jcqq-3p5j exception to2026-12-08 Taipei00:00, restricted to the exact approved dev task PR contexts / explicit local work item, known Kit versions and workspaces, and verified remote-functions absence. No previous PR25 exception is reused or generalized.
+
+Separate dependency repair [PR27](https://github.com/doremi31618/monorepo-system-template/pull/27), candidate6488cf7, passed local full regression and independent review. Raw audit has1high0critical; real allowed/denied contexts behaved as specified. Real CI46656185217 passed audit/Check but failed Playwright1.57 installation on Ubuntu26.04 before Test/Build. A bounded compatible Playwright/core1.61.1 lock repair is under verification, with no workflow change. **PR27 is not merged and CI is not green yet.**
+
+After PR27 review/CI/dev integration, merge that authoritative dev into this preserved branch (never unrelated local main), rerun package/Storybook/root qualification plus actual R7 parity, then require independent review and PR26 CI before dev merge. Only its exact merged src/tests/dist package may be imported into the Databricks consumer; no new pin or deploy is claimed. User's all-features-before-Talent-Pool-Production condition and each consumer's separate Dev UAT remain intact.
