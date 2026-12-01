@@ -1,13 +1,16 @@
 # TP-UI-01-DEP dependency audit remediation proposal
 
 Work Item ID: TP-UI-01-DEP (related existing item: TP-UI-01 R6/R7 generic mobile collections promotion)
-Status: Review / planning-only — user approval PENDING. No implementation, no audit exception, nothing below is marked passed.
-Actor: Claude Code CLI Sonnet (docs writer only). Root owns Git, Lark, ops and user confirmation; a read-only Opus investigator wrote the feasibility report.
+Status (current, 2026-12-01): **Review — Option A source candidate; independent review and required CI pending.** User approved Option A (「好，a」, recorded at the end). Implementation results are summarized at the end and detailed in [Spec §13](../system-spec/TP-UI-01-DEP-audit-remediation.md#13-option-a-implementation-result-2026-12-01). Independent review, commit, PR, required CI, merge to `dev` and consumer Dev UAT are pending; no CI/Dev pass is claimed.
+Actor (current): Claude Code CLI Opus implements and tests in this isolated worktree; root owns Git, PR, Lark, ops and user confirmation.
+Historical status/actor at proposal time: Review / planning-only — user approval PENDING; Claude Code CLI Sonnet (docs writer only); a read-only Opus investigator wrote the feasibility report.
 Branch: `feat/TP-UI-01-DEP-audit-remediation` (isolated worktree)
 Base: `origin/dev` `c7783e0c3ee2912eab61acea76dc7bca3811a26a`
 Related PR: https://github.com/doremi31618/monorepo-system-template/pull/26 (TP-UI-01, `codex/TP-UI-01-mobile-collections`, head `3d0d110`, base `dev`, OPEN). No new PR for this item yet.
 Candidate files (first commit): this Task and the [Spec](../system-spec/TP-UI-01-DEP-audit-remediation.md) only.
 UI Module Catalog: reviewed — no change, because this is planning only and no code or UI exists. Review it again after the dependency implementation if any public contract is affected.
+UI Module Catalog (Option A implementation, 2026-12-01): re-reviewed [ui-module-catalog.md](../system-spec/architecture/ui-module-catalog.md) — no change, because Option A changes no UI component, story or public UI contract.
+Technical Design Review: Spec [§3](../system-spec/TP-UI-01-DEP-audit-remediation.md#3-seven-part-technical-design-original-plan-actual-result-in-13) (plan) and [§13.2](../system-spec/TP-UI-01-DEP-audit-remediation.md#132-seven-part-design-actual) (actual). Approval: Option A, 2026-12-01, recorded below. 實作對照: matches the approved design; the new mechanism is the §5.1 gate only.
 
 ## Why this exists
 
@@ -118,3 +121,35 @@ Compatible prework is a partial candidate, not a completed release. The actual s
 The root full-test log covers the actual Streamable HTTP integration cases named in `apps/api/src/mcp/mcp-composition.service.spec.ts`; this clarifies the implementer report's separate “MCP HTTP smoke not done” limitation. It does not claim hosted Dev or native MCP acceptance.
 
 Lark UI milestone/backlog were updated and read back: `In Progress` / `開發中`, with Talent Pool Dev acceptance retained and upstream repair/sync explicitly unfinished. Source proposal `cbc15c1` is linked, original deliveries/dependencies/dates retained; private receipt `outputs/TP-UI-01-resume-20261201/tracking/success.json`. A/B approval question remains pending.
+
+
+## Option A — explicit user approval (2026-12-01 Asia/Taipei)
+
+User replied **「好，a」** to the concrete A/B proposal (frozen proposal `cbc15c14da26125ed25147a1c7a6728124673865`, corrected compatible checkpoint `a8ad9daf65e7711a3897e555dd8fc56a0b6f4b51`). This authorizes **Option A only**: existing compatible fixes, Nodemailer `^10.1.4` in both consumers, and the single-ID conditional audit gate in Spec §5.1 for `GHSA-3r8g-jcqq-3p5j`. Expiry remains `2026-12-08T00:00:00+08:00` (`2026-12-07T16:00:00Z`); same-repository PRs to dev from the two named task branches only, explicit work-item context locally, exact known Kit workspace/version inventory and verified remote-functions absence. Other advisories, unknown/unevaluable conditions, other branches and expired contexts are not waived. No workflow/threshold weakening, main/Production, Kit 3 migration, new resources, schema or real SMTP action is authorized.
+
+Status now **Doing — Option A implementation**. Earlier pending/proposal sections are historical and superseded only by this explicit decision; existing checkpoint tests are not evidence for the newly authorized mechanism. Root owns Git/PR/ops/tracking, Claude Code CLI Opus owns dependency bugfix implementation and tests in this isolated worktree. Independent review and required CI remain mandatory before dev merge; consumer Dev UAT remains required before release/cleanup.
+
+
+## Option A implementation results (2026-12-01, implementer; not committed)
+
+Detail, mechanism and limitations: [Spec §13](../system-spec/TP-UI-01-DEP-audit-remediation.md#13-option-a-implementation-result-2026-12-01). The `a8ad9da` compatible checkpoint is kept as is.
+
+Changed files: `apps/api/package.json`, `packages/nest/infra/mail/package.json` (`nodemailer` `^10.1.4`, `@types/nodemailer` kept); `bun.lock` (3 lines, nodemailer 9.0.6 → 10.6.2 only; no override); root `package.json` (`deps:audit` → `bun scripts/deps-audit.mjs`, new `deps:audit:test` run at the start of root `test`); new `scripts/deps-audit.mjs`, `scripts/deps-audit.test.mjs`, `packages/nest/infra/mail/src/mail.service.transport.spec.ts`; `security-audit-exceptions.md` (new `GHSA-3r8g-jcqq-3p5j` entry with expiry 2026-12-08T00:00:00+08:00 and early-removal conditions). No workflow, threshold, UI, schema, migration or resource change.
+
+| Gate | Result |
+| --- | --- |
+| Raw audit (JSON, 2026-12-01T13:17Z) | 1 high (`GHSA-3r8g-jcqq-3p5j`), 0 critical; 46 entries total; no nodemailer or lodash entry |
+| `bun run deps:audit` | default local exit 1; `TP_WORK_ITEM=TP-UI-01-DEP` or `TP-UI-01` exit 0; other item, `CI=true`, GHA push, other head, `dev`→`main` exit 1; simulated same-repo PR DEP→`dev` exit 0 |
+| Gate tests | 13 pass; 10 RED→GREEN slices logged privately |
+| Mail contract | 4 tests; GHSA-v53p regression RED on 9.0.6 (36–44 s), GREEN on 10.6.2 (~23 ms); envelope/MIME/reset link/`mail_logs`/failure path characterized |
+| Frozen install, `deps:check`, `deps:graph:check`, focused mail+auth Jest (16 pass, 1 skipped), MCP unit (2) | pass |
+| Root `check` / `build` | exit 0 / exit 0 (web 0 errors, 15 existing warnings) |
+| Root `test` (root-run, owned local PG, no migration) | exit 0; API 30 suites / 60 pass / 1 skipped, Storybook 81 |
+| Web SSR smoke (preview build) | 4 pages 200 |
+
+Not done or not claimed: real-PR CI, independent review, commit/merge, browser login/OAuth/reset flows (need API+PG; root may operate), PR26 refresh, Dev UAT. The exception expires 2026-12-08T00:00:00+08:00 and then fails closed for every context.
+
+
+### Root qualification / source freeze (2026-12-01)
+
+The Opus implementation writer completed and its process exited successfully before root froze this candidate; no overlapping implementation writer remains. Root executed the complete `bun run test` on the existing owned local Postgres (no migration): exit 0, gate 13, API 30 suites / 60 passed / 1 skipped, Storybook 81, other existing suites passed. The final mail-spec import correction preceded the API phase; the writer also passed the focused suite afterward. Check/build and real allow/deny audit receipts are under `outputs/TP-UI-01-resume-20261201/option-a/` outside Git. Root's independent reviewer is separately responsible for the exact source candidate before merge. No CI, merge, upstream UI refresh, consumer pin or deployment is claimed at source freeze.

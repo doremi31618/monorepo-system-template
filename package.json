@@ -46,7 +46,7 @@
     "build": "bun run build:packages && bun run --filter './apps/*' --if-present build",
     "build:packages": "bun run --filter '@platform/types-shared' build && bun run --filter '@platform/types-identity' build && bun run --filter '@platform/types-content' build && bun run --filter '@platform/runtime-task' build && bun run --filter '@platform/browser-sdk' build && bun run --filter '@platform/nest-infra-logger' build && bun run --filter '@platform/nest-infra-database' build && bun run --filter '@platform/test-utils' build && bun run --filter '@platform/nest-identity-users' build && bun run --filter '@platform/nest-infra-mail' build && bun run --filter '@platform/nest-infra-scheduling' build && bun run --filter '@platform/nest-identity-auth' build && bun run --filter '@platform/nest-infra-oauth-server' build && bun run --filter '@platform/nest-identity-access-control' build && bun run --filter '@platform/nest-content-assets' build && bun run --filter '@platform/nest-content-cms' build && bun run --filter '@platform/nest-infra-mcp-server' build && bun run --filter '@platform/svelte-ui' build && bun run --filter '@platform/svelte-service-ui' build",
     "check": "bun run deps:check && bun run deps:graph:check && bun run build:packages && bun run --filter '@platform/*' --if-present check",
-    "test": "bun run build:packages && bun run --filter '@platform/runtime-task' test:unit && bun run --filter '@platform/svelte-service-ui' test:unit && bun run --filter '@platform/api' test && bun run --filter '@platform/browser-sdk' --if-present test && bun run --filter '@platform/web' test && bun run --filter '@platform/storybook' test",
+    "test": "bun run deps:audit:test && bun run build:packages && bun run --filter '@platform/runtime-task' test:unit && bun run --filter '@platform/svelte-service-ui' test:unit && bun run --filter '@platform/api' test && bun run --filter '@platform/browser-sdk' --if-present test && bun run --filter '@platform/web' test && bun run --filter '@platform/storybook' test",
     "lint": "bun run --filter '@platform/*' --if-present lint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -54,7 +54,8 @@
     "deps:graph": "bun scripts/package-dependencies.mjs graph",
     "deps:graph:check": "bun scripts/package-dependencies.mjs check-graph",
     "deps:report": "knip --include files,exports --reporter compact",
-    "deps:audit": "bun audit --audit-level high",
+    "deps:audit": "bun scripts/deps-audit.mjs",
+    "deps:audit:test": "bun test ./scripts/deps-audit.test.mjs",
     "db:generate": "bun run --filter '@platform/api' db:generate",
     "db:migrate": "bun run --filter '@platform/api' db:migrate",
     "db:studio": "bun run --filter '@platform/api' db:studio"

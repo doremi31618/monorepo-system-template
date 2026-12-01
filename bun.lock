@@ -47,7 +47,7 @@
         "express": "^4.22.2",
         "googleapis": "^176.0.0",
         "jose": "^6.2.10",
-        "nodemailer": "^9.0.6",
+        "nodemailer": "^10.1.4",
         "pg": "^8.16.3",
         "reflect-metadata": "^0.2.0",
         "rxjs": "7.8.1",
@@ -356,7 +356,7 @@
         "@nestjs/config": "^4.0.4",
         "@platform/nest-infra-database": "workspace:*",
         "drizzle-orm": "^0.45.2",
-        "nodemailer": "^9.0.6",
+        "nodemailer": "^10.1.4",
       },
       "devDependencies": {
         "@nestjs/testing": "^10.4.22",
@@ -2429,7 +2429,7 @@
 
     "node-releases": ["node-releases@2.0.54", "", {}, "sha512-YHs7BmmcsdAI5Ozuf8JZo6PT0mv2GIWC9vMfvUC3dp65M8hn7Ux8CPL+2oBI7juNuj9d0ndhTcznq2ODBps9cQ=="],
 
-    "nodemailer": ["nodemailer@9.0.6", "", {}, "sha512-IQUGFdhdGwI9+AWX+FpUt4DLmvFaOjTMEoneTIWX/RXxuy1TdenPwWrvFMSfLkPKl+HQEXWuSAxEMMbPYXtBmg=="],
+    "nodemailer": ["nodemailer@10.6.2", "", {}, "sha512-YZFYjE+wUnu1/lCmB/maoHrU2S1WEsHX+1+91CBX4YCEuvr+Gh/ZJ0GWlaaUJ0iMfzKwYEBXfOK4YO5QLEbRMw=="],
 
     "normalize-path": ["normalize-path@3.0.0", "", {}, "sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA=="],
 

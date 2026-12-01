@@ -2,7 +2,9 @@
 
 Task: [TP-UI-01-DEP](../project-tasks/TP-UI-01-DEP-audit-remediation.md). Related: existing TP-UI-01 (PR26 branch; its docs are not on this base, so they are not linked). Related policy: [security audit exceptions](./architecture/security-audit-exceptions.md). CI gate: [`ci.yml`](../../.github/workflows/ci.yml) step "High and critical vulnerability audit" (`bun run deps:audit`).
 
-Status: **proposal, user approval PENDING.** Everything here is a plan. Nothing is implemented, no exception exists, and no audit/CI/Dev result is claimed. Base `origin/dev` `c7783e0c3ee2912eab61acea76dc7bca3811a26a`.
+Status (current, 2026-12-01): **Review — Option A implemented in the isolated worktree, not yet committed.** The user approved Option A only (see the approval section at the end); actual files, results and limitations are in [§13](#13-option-a-implementation-result-2026-12-01). Independent review, commit, required CI, merge to `dev` and consumer Dev UAT are still pending; no CI/Dev pass is claimed. Base `origin/dev` `c7783e0c3ee2912eab61acea76dc7bca3811a26a`, compatible checkpoint `a8ad9da`.
+
+Historical status at proposal time (kept for traceability): proposal, user approval PENDING; §1–§11 below are that plan and §12 its corrective observation.
 
 ## 1. Why UI promotion is blocked, and why this goes beyond UI
 
@@ -29,7 +31,7 @@ Exposure, from the feasibility report only: the SvelteKit advisory affects the e
 
 Source: root fresh audit JSON (outside Git), parsed by advisory URL. The earlier 35 / 32 differs by one new critical, cross-spawn `GHSA-ghv9-86vm-4v8m` (published 2026-12-01; the locked 7.0.6 is unchanged). A newer count is accepted only if the difference is explained. 調查時的分類預估（歷史）：A 15 / 13 IDs, B 14 / 14, C 1 / 1, D 4 / 3, E 2 / 2 (sum 36 / 33)。實測後 Nodemailer 9.1.1 被棄用，修補候選尚餘 3 項，見 §12。
 
-## 3. Seven-part technical design (status: planned)
+## 3. Seven-part technical design (original plan; actual result in §13)
 
 | Item | Classification (沿用／修改／新增／不涉及) | Plan | Status |
 | --- | --- | --- | --- |
@@ -77,7 +79,7 @@ Prework also covers lodash (§6). The `nodemailer` and `kit` rows are the only o
 
 **B.** Complete Kit 3 / Vite 8 / TypeScript 6 / vite-plugin-svelte 7 / adapter-auto 9 / addon-svelte-csf 5.1.x migration plus `nodemailer` 10 and the prework, with **no** new exception. Kit 3.1.1 needs Vite `^8.0.12`, TypeScript `^6`, vite-plugin-svelte `^7`, Svelte `^5.57.1`, Node `>=22.17`. Larger scope; UI promotion waits, and every test below is still required. If any step needs another major or mechanism not listed, stop and propose first.
 
-### 5.1 Bounded exception gate (part of A approval, not implemented)
+### 5.1 Bounded exception gate (approved with A; implemented as described in §13)
 
 A global new `--ignore` is not proposed. Instead `deps:audit` calls a small gate script (root picks the lightest implementation, no wider grant). `ci.yml`, the `--audit-level high` threshold and other IDs are unchanged. The gate only decides whether to add exactly one flag, `--ignore GHSA-3r8g-jcqq-3p5j`; otherwise it runs the plain audit, which fails. **Any unmet or unevaluable condition fails closed.**
 
@@ -153,3 +155,78 @@ This addendum corrects a feasibility estimate. The A/B decision scope and the pr
 - Frozen install, dependency boundaries/graph, UI package 23 tests and check/build, MCP package 2 tests, focused mail/auth 12 passed / 1 skipped, root check/build/test and Storybook static build passed locally. The root suite includes real Streamable HTTP initialize, tool list/call, authorization-denial, invalid-params and redaction tests in `apps/api/src/mcp/mcp-composition.service.spec.ts`; it is not a Dev/native-client qualification. Web reports 15 existing warnings, 0 errors. Full CI, independent implementation review, merge, pin import and deployment remain unclaimed here.
 
 Private receipts: `outputs/TP-UI-01-resume-20261201/safe-implementation/` (raw before/after audit, rejected lock and package candidate, per-command results). No schema, cloud, main, Production or real SMTP action occurred.
+
+
+## Option A — explicit user approval (2026-12-01 Asia/Taipei)
+
+User replied **「好，a」** to the concrete A/B proposal (frozen proposal `cbc15c14da26125ed25147a1c7a6728124673865`, corrected compatible checkpoint `a8ad9daf65e7711a3897e555dd8fc56a0b6f4b51`). This authorizes **Option A only**: existing compatible fixes, Nodemailer `^10.1.4` in both consumers, and the single-ID conditional audit gate in Spec §5.1 for `GHSA-3r8g-jcqq-3p5j`. Expiry remains `2026-12-08T00:00:00+08:00` (`2026-12-07T16:00:00Z`); same-repository PRs to dev from the two named task branches only, explicit work-item context locally, exact known Kit workspace/version inventory and verified remote-functions absence. Other advisories, unknown/unevaluable conditions, other branches and expired contexts are not waived. No workflow/threshold weakening, main/Production, Kit 3 migration, new resources, schema or real SMTP action is authorized.
+
+Status now **Doing — Option A implementation**. Earlier pending/proposal sections are historical and superseded only by this explicit decision; existing checkpoint tests are not evidence for the newly authorized mechanism. Root owns Git/PR/ops/tracking, Claude Code CLI Opus owns dependency bugfix implementation and tests in this isolated worktree. Independent review and required CI remain mandatory before dev merge; consumer Dev UAT remains required before release/cleanup.
+
+
+## 13. Option A implementation result (2026-12-01)
+
+Actor: Claude Code CLI Opus (dependency bugfix implementer), isolated worktree. Root owns Git, PR, CI, Lark and ops. Nothing is committed by the implementer. Scope equals the approval: Nodemailer `^10.1.4` in both consumers plus the §5.1 gate for `GHSA-3r8g-jcqq-3p5j`; the `a8ad9da` compatible checkpoint is kept unchanged.
+
+### 13.1 Changed files
+
+| File | Change |
+| --- | --- |
+| `apps/api/package.json`, `packages/nest/infra/mail/package.json` | `nodemailer` `^9.0.6` → `^10.1.4`; `@types/nodemailer` `^8.0.1` kept |
+| `bun.lock` | 3 lines: the two workspace ranges and the `nodemailer` record 9.0.6 → 10.6.2 (latest within `^10.1.4`). No other record changed and no temporary override was needed |
+| `package.json` | `deps:audit` → `bun scripts/deps-audit.mjs`; new `deps:audit:test`; root `test` runs `deps:audit:test` first, so the existing CI "Test" step covers the gate. `ci.yml` is unchanged |
+| `scripts/deps-audit.mjs` (new) | Conditional gate, Node/Bun built-ins only |
+| `scripts/deps-audit.test.mjs` (new) | 13 gate tests (`bun test`) |
+| `packages/nest/infra/mail/src/mail.service.transport.spec.ts` (new) | 4 MailService contract tests with real nodemailer message composition |
+| `doc/system-spec/architecture/security-audit-exceptions.md` | New `GHSA-3r8g-jcqq-3p5j` entry with expiry, scope and early removal; dated lodash follow-up line; lodash history unchanged |
+
+### 13.2 Seven-part design, actual
+
+| 範圍／項目 | 沿用／修改／新增／不涉及 | 現況與本次結果 | 理由與影響 | 待核准項目 |
+| --- | --- | --- | --- | --- |
+| Backend API | 沿用 | Routes, DTOs, auth and errors are unchanged. The password-reset request still calls `MailService.sendResetPasswordEmail(user.email, resetLink)`, and send failures are still logged and swallowed in `AuthService`. | Only the mailer version changed. | 無 |
+| Table/schema | 不涉及（沿用 `mail_logs` 寫入） | No DDL or migration. `MailService` still writes one `mail_logs` row per attempt (`sent`/`failed`). Root ran the API suite on the owned local test DB with no migration. | No schema need. | 無 |
+| Backend/shared mechanism | 修改 + 新增 | 修改: Nodemailer 10 inside `MailService` with the same SMTP options (`host`, `port`, `secure: true`, `auth`). 新增: the `deps:audit` gate (§13.3). No cache, queue, retry or new service. | Clears `GHSA-v53p`, `GHSA-2x7j` and `GHSA-prgh`. The gate is the approved single-ID mechanism. | 已核准（方案 A） |
+| Resources | 不涉及 | No cloud resource, credential, Job or paid service. No real SMTP. | — | 無 |
+| Frontend UX | 沿用 | No UI source change. | — | 無 |
+| UI components | 沿用 | [UI Module Catalog](./architecture/ui-module-catalog.md) reviewed: no change, because no component or public UI contract changed in Option A. | — | 無 |
+| Frontend mechanism | 沿用 | No web dependency changed in this step; the web build is rebuilt and passes. Prework dependency changes remain as in §12. | — | 無 |
+
+### 13.3 Gate mechanism (`scripts/deps-audit.mjs`)
+
+`bun run deps:audit` takes no arguments; extra arguments exit 1 without running the audit. The gate evaluates its conditions in order and stops at the first that is unmet. It prints one stderr line, `[deps:audit] GHSA-3r8g-jcqq-3p5j exception applied|not applied: <reason>`; the reason holds no secrets, only the validated work item, branch and repository names. It then spawns `bun audit --audit-level high`, plus `--ignore GHSA-3r8g-jcqq-3p5j` only when every condition holds. stdout/stderr are inherited unchanged, the exit status is passed through, a terminating signal is re-raised, and a spawn failure exits 1. Any exception during evaluation counts as a denial.
+
+1. Clock before `2026-12-08T00:00:00+08:00`; an invalid clock is denied.
+2. Context. If `GITHUB_ACTIONS` is set, only `GITHUB_EVENT_NAME=pull_request` qualifies. The event payload must parse and show the same `full_name` for `repository`, base and head; `head.repo.fork === false`; base `dev`; head one of the two task branches; and `GITHUB_BASE_REF`/`GITHUB_HEAD_REF` must agree. `TP_WORK_ITEM` is ignored there. Any other non-empty `CI` is denied. Locally, `TP_WORK_ITEM` must be exactly `TP-UI-01-DEP` or `TP-UI-01`.
+3. Every `@sveltejs/kit` record in `bun.lock` (Bun JSONC: trailing commas and comments outside strings removed) is `2.70.x` with x ≥ 3. Aliased or missing records and unparsable locks are denied.
+4. Root `workspaces` is expanded (literal and `*` segments only; any other pattern is denied), and the workspaces declaring Kit in any dependency field must be exactly `apps/storybook` and `apps/web`. The root manifest must not declare Kit, and an unreadable manifest is denied.
+5. The repository is walked with the `scripts/package-dependencies.mjs` skip set. Any symlink or unreadable directory is denied. Every `svelte.config.*` must not contain `remoteFunctions`. Each Kit consumer must have exactly `svelte.config.js`, which is imported; its default export must be an object without a truthy `kit.experimental.remoteFunctions`. Each Kit consumer must contain no `*.remote.*` file.
+
+Tests inject clock, env and a fixture repository through the exported `runDepsAudit({ now, env, root })`. The CLI always uses the real clock, `process.env` and the repository root; it has no bypass knob besides the approved local `TP_WORK_ITEM`.
+
+### 13.4 Verification (private logs under `outputs/TP-UI-01-resume-20261201/option-a/`)
+
+| Gate | Result |
+| --- | --- |
+| Mail TDD | RED on 9.0.6: the pathological-recipient test took 36–44 s (bound 2 s). GREEN on 10.6.2: about 23 ms with no envelope recipient. Envelope/MIME/link/`mail_logs` and transport-failure tests are characterization tests and pass on both versions. |
+| Gate TDD | 10 RED→GREEN slices (`red-green/gate-*`); 13 tests pass. Fail-open bugs that RED exposed and that are now fixed: a signal-killed or unstartable audit exited 0. |
+| Type compatibility | `nodemailer` resolves to its bundled 10.6.2 declarations; `@types/nodemailer` is still present; the mail package builds. |
+| `bun install --frozen-lockfile`, `deps:check`, `deps:graph:check` | exit 0 |
+| Focused mail + auth Jest | 8 suites pass, 1 skipped (existing opt-in SMTP test); 16 pass, 1 skipped |
+| MCP `test:unit` | 2 pass |
+| Root `check` / `build` | exit 0 / exit 0; web svelte-check 0 errors, 15 existing warnings |
+| Root `test` (run by root on its owned local PG, no migration) | exit 0: gate 13, runtime-task 4, service-ui 2, API 30 suites / 60 pass / 1 skipped (includes `mcp-composition.service.spec.ts` Streamable HTTP cases and the new mail spec), browser-sdk 1, web regression, Storybook 10 files / 81 |
+| Raw `bun audit --json` (2026-12-01T13:17Z) | 46 entries: **1 high** (`GHSA-3r8g-jcqq-3p5j`), 0 critical, 33 moderate, 12 low; no nodemailer or lodash entry. Checkpoint `a8ad9da` had 3 high, 45 moderate, 12 low |
+| Raw `bun audit --audit-level high` | exit 1 (1 high) |
+| `bun run deps:audit`, real repo | default local exit 1; `TP_WORK_ITEM=TP-UI-01-DEP` exit 0; `TP_WORK_ITEM=TP-UI-01` exit 0; `TP-UI-02` exit 1; `CI=true` exit 1; GHA push exit 1; simulated GHA PR from the DEP branch to `dev` exit 0; other head exit 1; `dev`→`main` exit 1 |
+| Web SSR smoke (`vite preview`, no secrets) | `/`, `/auth/login`, `/auth/forgot-password`, `/blog` return 200 with SvelteKit SSR markup |
+
+### 13.5 Limitations and open items
+
+- Not done or not claimed: required CI on the real PR, independent implementation review, merge, PR26 refresh and Dev UAT. GHA behavior is verified with synthetic payloads only.
+- Browser login/OAuth/reset flows were not exercised. They need the API plus Postgres; root can run them.
+- Mail tests replace only the SMTP socket with a nodemailer custom transport. No TLS/SMTP handshake or real delivery is exercised, by design.
+- Gate unit tests use a fake `bun` executable on `PATH` to observe argv and exit. Real `bun audit --ignore` semantics are evidenced by the real-repo runs above, not by unit tests.
+- A non-empty `CI` variable, or any symlink in the repository outside the skipped directories, disables the exception locally (fail closed).
+- The PR number is not part of the condition; root may add it as hardening once the DEP PR exists.
+- From 2026-12-08T00:00:00+08:00, `deps:audit` fails on `GHSA-3r8g-jcqq-3p5j` again for every context until Kit ≥3.1.1 lands or the user decides again.
