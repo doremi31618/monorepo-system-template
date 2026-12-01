@@ -1,8 +1,8 @@
 # TP-UI-01-DEP dependency audit remediation (proposal)
 
-Task: [TP-UI-01-DEP](../project-tasks/TP-UI-01-DEP-audit-remediation.md). Related: existing TP-UI-01 (PR26 branch; its docs are not on this base, so they are not linked). Related policy: [security audit exceptions](./architecture/security-audit-exceptions.md). CI gate: [`ci.yml`](../../.github/workflows/ci.yml) step "High and critical vulnerability audit" (`bun run deps:audit`).
+Task: [TP-UI-01-DEP](../project-tasks/TP-UI-01-DEP-audit-remediation.md). Related: existing [TP-UI-01](../project-tasks/TP-UI-01-mobile-collections.md), upstream PR26 (merged dev). Related policy: [security audit exceptions](./architecture/security-audit-exceptions.md). CI gate: [`ci.yml`](../../.github/workflows/ci.yml) step "High and critical vulnerability audit" (`bun run deps:audit`).
 
-Status (current, 2026-12-01): **Review — Option A implemented in the isolated worktree, not yet committed.** The user approved Option A only (see the approval section at the end); actual files, results and limitations are in [§13](#13-option-a-implementation-result-2026-12-01). Independent review, commit, required CI, merge to `dev` and consumer Dev UAT are still pending; no CI/Dev pass is claimed. Base `origin/dev` `c7783e0c3ee2912eab61acea76dc7bca3811a26a`, compatible checkpoint `a8ad9da`.
+Status (current, 2026-12-01): **Dev-integrated dependency prerequisite — PR27 merged to dev `a090713a147ebd6557635c1baeb4e957af52082b`, tree identical to reviewed `5a72000`, real CI 46657766317 SUCCESS.** User-approved Option A is implemented; no runtime Dev App, consumer UAT or Production is claimed. The single Kit conditional exception still expires 2026-12-08T00:00 Taipei. The original isolated-worktree/proposal status and §13 results below are historical; the linked Task records the final runner fix and dev integration.
 
 Historical status at proposal time (kept for traceability): proposal, user approval PENDING; §1–§11 below are that plan and §12 its corrective observation.
 

@@ -1,7 +1,7 @@
 # TP-UI-01 R6/R7 generic mobile collections promotion
 
 Work Item ID: TP-UI-01
-Status (2026-12-01): Review — R7 requalified on the dev-integrated dependency base: runtime/source tree `7653628` (root full tests pass) and root CUA at 320/390/430/1280/1440 pass on the compiled Storybook; this qualification was first committed in docs commit `f4a8608`. Pending: final independent re-review, PR26 CI, merge to dev, exact consumer pin, actual consumer parity and consumer Dev deploy/user UAT. R7 source bytes are preserved; Option A dependency PR27 is merged to dev.
+Status (2026-12-01): InProgress — upstream R7 is qualified and merged (PR26 dev `b3a8682`, tree identical to reviewed `150c38e`, CI 46661542178 SUCCESS, final independent Opus GO; package subtree `d6cab5a980bf6ac7eb45bdcd1470ca1c1beab199`), and the source pin b3a8682/d6cab5a is immutable. Consumer cs-platform PR524 (App 0.37.0, approved runtime checkpoint `4ae4a957436ac80a8eb47f87295b3af6ecf8b1dc`) has adopted and been approved against that pin. Current consumer release/UAT status is tracked in the consumer canonical Task (https://github.com/SIRAYA-TECHNOLOGIES/cs-platform/blob/dev/docs/project-tasks/TP-UI-01-mobile-collections.md) and the canonical milestone (https://psgs6xwshvmo.sg.larksuite.com/wiki/BHq5wgKj6iTmvMkFVbxlFu98g5d?table=tblpHbh8FbYMkqlB&record=reczz28ea28aEdH3), not duplicated here. The WorkItem stays ongoing (not complete) until downstream user UAT. Production/main/npm publish are not granted. Earlier status text below is historical.
 Branch: codex/TP-UI-01-mobile-collections
 Base: origin/dev c7783e0c3ee2912eab61acea76dc7bca3811a26a
 Spec: ../system-spec/TP-UI-01-mobile-collections.md
@@ -133,3 +133,25 @@ Storybook for root's manual CUA at 320/390/430/1280/1440: http://localhost:6006/
 Actual compiled Storybook was checked through CUA at320/390/430/1280/1440 against the approved R7 controls/card rules. All widths have no horizontal page overflow; the toolbar controls share a vertical center, phone targets are44px high, PC search is300px and the whole group ends16px from the viewport edge. Phone cards retain16px padding,17px titles and a44×44 selection label before title text without overlap. Click selects and keyboard Space clears without invoking the row action; desktop remains a table. Ten JPEG screenshots, DOM measurements and executable qualification assertions are retained privately at `outputs/TP-UI-01-resume-20261201/r7-upstream/cua/`. Viewport override was reset.
 
 The controlled Storybook demo deliberately exposes selection continuously; **this does not claim consumer More→batch mode, any real-device test or Pipeline Dev UAT**. Those caller-owned behaviors and actual business pages are qualified after exact merged-pin import. Source/story bytes remain unchanged from3d0d110; no new UX/API/resource mechanism was introduced. Independent final source review and required PR26 CI are pending.
+
+## Current upstream closeout and consumer adoption handoff (2026-12-01; docs only)
+
+Supersedes every "pending PR26 CI / merge / exact pin / manual CUA" statement above, which is preserved as historical.
+
+Upstream actual:
+
+- Dependency Option A PR27 merged dev `a090713a147ebd6557635c1baeb4e957af52082b` (tree equals reviewed `5a72000`; CI 46657766317 SUCCESS). The existing conditional single Kit GHSA exception (expires Dec 8 Taipei) is unchanged; no main/Production grant.
+- R7 PR26 (https://github.com/doremi31618/monorepo-system-template/pull/26) merged dev `b3a8682d238d54fdfa43b1dc8d2474ba22dc02fa` (tree identical to reviewed `150c38e`; CI 46661542178 SUCCESS; final independent Opus GO). Package subtree `d6cab5a980bf6ac7eb45bdcd1470ca1c1beab199`; source/story bytes retained from `3d0d110`. Package 33, Storybook 87, API 60 + 1 skipped and root check/build/test passed as recorded above. Root actual compiled-Storybook CUA at 320/390/430/1280/1440 PASS, 10 JPEG retained privately at `talent-pool/outputs/TP-UI-01-resume-20261201/r7-upstream/cua`. Owned Storybook/PG stopped.
+- The source pin b3a8682/d6cab5a stays valid after this docs-only metadata merge; no repin is needed for docs.
+
+Consumer (SIRAYA-TECHNOLOGIES/cs-platform) PR524 https://github.com/SIRAYA-TECHNOLOGIES/cs-platform/pull/524, App 0.37.0, head `4ae4a957436ac80a8eb47f87295b3af6ecf8b1dc`:
+
+- Vendor src/tests are exact from b3a8682/d6cab5a; raw 382 dist sha `9f65f711fd62cda76e3f15d04269b0ce88d2a3e1e42eda8dacccb6e3f03f04f9`; existing trailing-whitespace normalization of 21 files sha `4ee819865084a67347184b54ac4209a81d164d58fd459c4afb42315768cd8384`. No vendor fork.
+- Chat/Customer/Provider collections adopted. Domain query, native pin, export, readonly, custom fields, HubSpot and bulk rules remain consumer-owned. Mobile More holds batch entry; phone targets 44px; resize preserves visible IDs; capability loss clears selection; AsyncSelect session guards.
+- Verification: Node 22.23.5 frontend 3265 / typecheck 0 / build / repro / root 61 + delivery 5 PASS. Final independent Opus APPROVE `4ae4` with no remaining P1/P2. Actual CUA of 3 collections x 5 widths stable on `94fea`, plus current `4ae4` 390/1440 smoke for all 3 PASS, CSS/layout unchanged. Private evidence under consumer `cua`.
+- Limits: synthetic read-only fixtures; no real devices and no business writes; not every other caller was exhaustively manually checked.
+- No new cloud resources, Jobs, schema or permissions.
+
+Historical preparation checkpoint (2026-12-01, before any consumer merge or deployment; NOT the authoritative current consumer status): consumer required CI 46680354118 was RUNNING at that time. Current consumer CI, dev merge, deployment and user Dev UAT are tracked in the consumer canonical Task (https://github.com/SIRAYA-TECHNOLOGIES/cs-platform/blob/dev/docs/project-tasks/TP-UI-01-mobile-collections.md) and the canonical milestone (https://psgs6xwshvmo.sg.larksuite.com/wiki/BHq5wgKj6iTmvMkFVbxlFu98g5d?table=tblpHbh8FbYMkqlB&record=reczz28ea28aEdH3); the consumer Task and Lark record are updated after the actual Dev deployment. This upstream metadata PR stands independently of that status and claims no consumer CI result, deployment or UAT. The all-features-before-Talent-Pool-Production condition and each consumer's separate UAT remain. No feature branch/worktree cleanup, main/Production or npm publish. WorkItem stays InProgress (not complete).
+
+Consumer source synchronization checkpoint (2026-12-01): strict dev branch protection required including existing closeout docs from `c4ad40a`. The consumer merged those four docs as `ef6cbed53b60e7847dc2a203b2bf2ac224b22c0a`; App, core, packaging script, workflow and static bytes are identical to the reviewed runtime checkpoint `4ae4a957`. CI 46678365064 and 46680354118 were superseded/cancelled; the current candidate uses CI 46682449176. This records the synchronization, not a CI success or deployment. Current release evidence remains in the canonical consumer Task.
